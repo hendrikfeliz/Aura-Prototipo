@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aura · Prototipo Llamada + Chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="notch"></div>
+
+    <!-- Barra de estado única -->
+    <div class="status-bar">
+      <span>4:51</span>
+      <span>LTE · 🔋 84%</span>
+    </div>
+
+    <!-- Todo el contenido de la pantalla del iPhone -->
+    <div class="screens-wrapper">
+
+      <!-- SLIDE 1: HISTORIAL DE LLAMADAS -->
+      <div id="historial" class="screen active">
+        <div class="ios-topbar">
+          <span class="ios-edit">Editar</span>
+          <span class="ios-title">Recientes</span>
+          <span class="ios-plus">＋</span>
+        </div>
+
+        <div class="ios-segment">
+          <span class="seg active">Todos</span>
+          <span class="seg">Perdidas</span>
+        </div>
+
+        <p class="hint">
+          Toca <strong>Aura · Línea IA 24/7</strong> para llamarla
+          o presiona abajo para continuar por WhatsApp.
+        </p>
+
+        <div class="call-list">
+          <div class="call-row">
+            <div class="call-main">
+              <span class="call-name">Pedro</span>
+              <span class="call-sub">iPhone • Ayer</span>
+            </div>
+            <span class="call-time">20:31</span>
+          </div>
+
+          <div class="call-row">
+            <div class="call-main">
+              <span class="call-name">Juan</span>
+              <span class="call-sub">Móvil • Ayer</span>
+            </div>
+            <span class="call-time">19:05</span>
+          </div>
+
+          <div class="call-row">
+            <div class="call-main">
+              <span class="call-name">Mamá</span>
+              <span class="call-sub">Casa • Ayer</span>
+            </div>
+            <span class="call-time">18:12</span>
+          </div>
+
+          <!-- AURA CON LOGO + CLICK A LLAMADA -->
+          <div class="call-row aura" onclick="go('llamada')">
+            <div class="call-left">
+              <div class="call-avatar-small"></div>
+              <div class="call-main">
+                <span class="call-name">Aura · Línea IA 24/7</span>
+                <span class="call-sub aura-sub">Asistencia emocional • Hoy</span>
+              </div>
+            </div>
+            <span class="call-time aura-tag">IA</span>
+          </div>
+
+          <div class="call-row">
+            <div class="call-main">
+              <span class="call-name">Julia</span>
+              <span class="call-sub">Móvil • Hoy</span>
+            </div>
+            <span class="call-time">10:04</span>
+          </div>
+
+          <div class="call-row">
+            <div class="call-main">
+              <span class="call-name">Centro de Salud</span>
+              <span class="call-sub">Trabajo • Hoy</span>
+            </div>
+            <span class="call-time">08:22</span>
+          </div>
+        </div>
+
+        <!-- CTA PARA PASAR AL CHAT -->
+        <div class="wa-cta" onclick="go('chat')">
+          Continuar con Aura por WhatsApp
+        </div>
+      </div>
+
+      <!-- SLIDE 2: PANTALLA DE LLAMADA -->
+      <div id="llamada" class="screen">
+        <div class="call-screen">
+          <div class="call-main-area">
+            <div class="call-avatar-big"></div>
+            <div class="call-label">Llamando a celular…</div>
+            <div class="call-name-big">Aura 24/7</div>
+          </div>
+
+          <div class="call-buttons">
+            <div class="call-btn">
+              <div class="circle-btn">🔊</div>
+              <span>Altavoz</span>
+            </div>
+            <div class="call-btn">
+              <div class="circle-btn">📹</div>
+              <span>FaceTime</span>
+            </div>
+            <div class="call-btn">
+              <div class="circle-btn">🔕</div>
+              <span>Silencio</span>
+            </div>
+            <div class="call-btn">
+              <div class="circle-btn">⋯</div>
+              <span>Más</span>
+            </div>
+            <!-- COLGAR → VUELVE AL HISTORIAL -->
+            <div class="call-btn">
+              <div class="circle-btn end" onclick="go('historial')">📞</div>
+              <span>Finalizar</span>
+            </div>
+            <div class="call-btn">
+              <div class="circle-btn">◼︎</div>
+              <span>Teclado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 3: CHAT INTERACTIVO CON AURA -->
+      <div id="chat" class="screen">
+        <div class="chat-header">
+          <button class="back-btn" onclick="go('historial')">‹</button>
+          <div class="chat-user">
+            <div class="avatar">A</div>
+            <div class="chat-user-info">
+              <div class="chat-name">Aura 24/7</div>
+              <div class="chat-status">en línea · IA de triaje emocional</div>
+            </div>
+          </div>
+          <div class="chat-actions">
+            <span>📞</span>
+            <span>⋮</span>
+          </div>
+        </div>
+
+        <main id="chatBody" class="chat-body">
+          <!-- Mensajes via JS -->
+        </main>
+
+        <div id="options" class="options-bar"></div>
+
+        <footer class="chat-input">
+          <div class="input-box disabled">
+            <span class="emoji">😊</span>
+            <input type="text" placeholder="Las respuestas se seleccionan arriba" disabled />
+            <span class="attach">📎</span>
+            <span class="camera">📷</span>
+          </div>
+          <button class="mic-btn" disabled>🎤</button>
+        </footer>
+      </div>
+
+    </div><!-- /screens-wrapper -->
+  </div>
+
+  <script>
+    function go(id) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      if (id === "chat") startConversation();
+    }
+
+    const steps = [
+      {
+        bot: "Hola, soy Aura. Estoy aquí para acompañarte. ¿Cómo te sientes ahora mismo?",
+        options: ["Asustada", "Ansiosa", "Triste", "No lo sé"]
+      },
+      {
+        bot: "Gracias por compartirlo. Últimamente, ¿sientes que esto afecta más tu trabajo, tu familia o tu descanso?",
+        options: ["Mi trabajo", "Mi familia", "Mi sueño", "Todo en general"]
+      },
+      {
+        bot: "Lo entiendo. Es mucho para llevar sola. Vamos a buscar juntas el mejor siguiente paso para ti.",
+        options: ["Quiero seguir hablando", "Quiero una referencia profesional"]
+      },
+      {
+        bot: "Perfecto. Puedo mantenerte acompañada mientras se coordina ayuda más especializada.",
+        options: []
+      }
+    ];
+
+    let currentStep = 0;
+
+    function startConversation() {
+      const chatBody = document.getElementById("chatBody");
+      chatBody.innerHTML = "";
+      currentStep = 0;
+      appendMessage(steps[0].bot, "left");
+      renderOptions();
+    }
+
+    function appendMessage(text, side) {
+      const chatBody = document.getElementById("chatBody");
+      const msg = document.createElement("div");
+      msg.classList.add("msg", side === "left" ? "msg-left" : "msg-right");
+      msg.textContent = text;
+
+      const time = document.createElement("span");
+      time.classList.add("time");
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      time.textContent = `${hh}:${mm}`;
+      msg.appendChild(time);
+
+      chatBody.appendChild(msg);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function renderOptions() {
+      const optionsWrap = document.getElementById("options");
+      optionsWrap.innerHTML = "";
+
+      const step = steps[currentStep];
+      if (!step || !step.options || step.options.length === 0) {
+        optionsWrap.style.display = "none";
+        return;
+      }
+
+      optionsWrap.style.display = "flex";
+      step.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.classList.add("opt-btn");
+        btn.textContent = opt;
+        btn.onclick = () => chooseOption(opt);
+        optionsWrap.appendChild(btn);
+      });
+    }
+
+    function chooseOption(optionText) {
+      appendMessage(optionText, "right");
+      currentStep++;
+      if (currentStep < steps.length) {
+        const next = steps[currentStep];
+        setTimeout(() => {
+          appendMessage(next.bot, "left");
+          renderOptions();
+        }, 600);
+      } else {
+        document.getElementById("options").style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>

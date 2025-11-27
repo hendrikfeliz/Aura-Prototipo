@@ -1,0 +1,496 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* FONDO GENERAL */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  background: radial-gradient(circle at top, #22c55e 0, #0f172a 52%, #020617 100%);
+  min-height: 100vh;
+  padding: 20px 12px;
+  color: #020617;
+}
+
+/* CONTENEDOR TIPO IPHONE */
+.app {
+  max-width: 420px;
+  height: 844px;
+  margin: 0 auto;
+  border-radius: 36px;
+  border: 10px solid rgba(15, 23, 42, 0.9);
+  background: #0b1120;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  position: relative;
+}
+
+@media (max-height: 844px) {
+  .app {
+    height: 100vh;
+  }
+}
+
+/* BARRA DE ESTADO */
+.status-bar {
+  height: 22px;
+  background: linear-gradient(to right, #020617, #0b1120);
+  color: #e5e7eb;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+
+.notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 18px;
+  background: #020617;
+  border-radius: 999px;
+}
+
+/* ZONA DE PANTALLAS */
+.screens-wrapper {
+  height: calc(100% - 22px);
+}
+
+.screen {
+  display: none;
+  height: 100%;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* ========== SLIDE 1: HISTORIAL ========== */
+
+#historial {
+  background: #f9fafb;
+}
+
+.ios-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px 4px;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.ios-edit {
+  font-size: 14px;
+  color: #0ea5e9;
+}
+
+.ios-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ios-plus {
+  font-size: 20px;
+  color: #0ea5e9;
+}
+
+.ios-segment {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0 8px;
+}
+
+.seg {
+  font-size: 12px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  color: #6b7280;
+}
+
+.seg.active {
+  background: #111827;
+  color: #f9fafb;
+}
+
+.hint {
+  font-size: 12px;
+  color: #6b7280;
+  padding: 0 14px 6px;
+}
+
+.call-list {
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.call-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: default;
+}
+
+.call-row:last-child {
+  border-bottom: none;
+}
+
+.call-row.aura {
+  background: #ecfdf5;
+  cursor: pointer;
+}
+
+.call-row.aura:hover {
+  background: #dcfce7;
+}
+
+/* NUEVO: logo + texto a la izquierda en la fila de Aura */
+.call-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.call-avatar-small {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #0f172a;
+  background-image: url('Logo aura.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid #ffffff;
+}
+
+.call-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.call-name {
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.call-sub {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.aura-sub {
+  color: #16a34a;
+}
+
+.call-time {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.aura-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #16a34a;
+  color: #ecfdf5;
+}
+
+/* CTA “Continuar por WhatsApp” */
+.wa-cta {
+  padding: 10px 14px 12px;
+  font-size: 13px;
+  color: #0f172a;
+  background: #e0f2fe;
+  text-align: center;
+  cursor: pointer;
+  border-top: 1px solid #bfdbfe;
+}
+
+.wa-cta:hover {
+  background: #bfdbfe;
+}
+
+/* ========== SLIDE 2: PANTALLA DE LLAMADA ========== */
+
+#llamada {
+  background: radial-gradient(circle at top, #4b1f16 0, #1b0b06 50%, #070312 100%);
+}
+
+.call-screen {
+  height: 100%;
+  padding: 40px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  color: #f9fafb;
+}
+
+.call-main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* NUEVO: logo grande en la llamada */
+.call-avatar-big {
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  background: #0f172a;
+  background-image: url('Logo aura.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin-bottom: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  border: 2px solid #ffffff;
+}
+
+.call-label {
+  font-size: 14px;
+  color: #e5e7eb;
+}
+
+.call-name-big {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.call-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 26px;
+  justify-items: center;
+  margin-bottom: 8px;
+}
+
+.call-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.circle-btn {
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  background: rgba(31, 41, 55, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: default;
+}
+
+.circle-btn.end {
+  background: #ef4444;
+  cursor: pointer;
+}
+
+.circle-btn.end:hover {
+  background: #b91c1c;
+}
+
+/* ========== SLIDE 3: CHAT ========== */
+
+#chat {
+  background: #ece5dd;
+}
+
+.chat-header {
+  height: 52px;
+  background: #075e54;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 8px;
+}
+
+.back-btn {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 0 4px 3px 0;
+}
+
+.chat-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: #22c55e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.chat-user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chat-status {
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.chat-actions {
+  display: flex;
+  gap: 10px;
+  font-size: 16px;
+}
+
+/* cuerpo del chat: ocupa todo el alto restante */
+.chat-body {
+  padding: 8px 8px 4px;
+  height: calc(100% - 52px - 50px - 60px);
+  overflow-y: auto;
+  background: #ece5dd;
+}
+
+.msg {
+  max-width: 75%;
+  padding: 6px 8px 10px;
+  margin: 4px 0;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  position: relative;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+}
+
+.msg-left {
+  background: #ffffff;
+  margin-right: auto;
+  border-bottom-left-radius: 0;
+}
+
+.msg-right {
+  background: #dcf8c6;
+  margin-left: auto;
+  border-bottom-right-radius: 0;
+}
+
+.msg .time {
+  font-size: 10px;
+  color: #6b7280;
+  position: absolute;
+  bottom: 2px;
+  right: 6px;
+}
+
+/* OPCIONES */
+.options-bar {
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+  padding: 6px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.opt-btn {
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #111827;
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
+}
+
+.opt-btn:hover {
+  background: #e5f9ed;
+  border-color: #16a34a;
+  transform: translateY(-1px);
+}
+
+/* INPUT BAR */
+.chat-input {
+  padding: 6px 8px 10px;
+  background: #ece5dd;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.input-box {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  gap: 6px;
+  border: 1px solid #e5e7eb;
+}
+
+.input-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  background: transparent;
+}
+
+.emoji,
+.attach,
+.camera {
+  font-size: 18px;
+  cursor: default;
+}
+
+.mic-btn {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: default;
+}
+
+.disabled {
+  opacity: 0.7;
+}
+
+/* SCROLLBAR CHAT */
+.chat-body::-webkit-scrollbar {
+  width: 4px;
+}
+.chat-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 999px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  body {
+    padding: 14px 8px;
+  }
+}
